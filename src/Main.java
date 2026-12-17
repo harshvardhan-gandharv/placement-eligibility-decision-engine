@@ -11,18 +11,26 @@ public class Main {
         double percentage = sc.nextDouble();
         int backlogs = sc.nextInt();
         int graduationYear = sc.nextInt();
+        int skillCount = sc.nextInt();
 
-        Candidate candidate = new Candidate(name, percentage, backlogs, graduationYear);
+        String[] skills = new String[skillCount];
+        for (int i = 0; i < skillCount; i++) {
+            skills[i] = sc.next();
+        }
+
+        Candidate candidate = new Candidate(name, percentage, backlogs, graduationYear, skills);
+        String[] requiredSkills = {"Java", "SQL"};
 
         Job job = new Job(
                 "Infosys",
                 "Java Developer",
                 65.0,
                 0,
-                2026
+                2026,
+                requiredSkills
         );
 
-        EligibilityChecker checker = new EligibilityChecker();
+        EligibilityChecker e = new EligibilityChecker();
 
         System.out.println("================================");
         System.out.println("PLACEMENT ELIGIBILITY RESULT");
@@ -34,7 +42,7 @@ public class Main {
         System.out.println("Role: " + job.getRole());
         System.out.println();
 
-        boolean eligible = checker.evaluate(candidate, job);
+        boolean eligible = e.evaluate(candidate, job);
 
         System.out.println();
 
